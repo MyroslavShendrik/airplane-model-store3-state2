@@ -43,7 +43,7 @@ import { ImAirplane } from "react-icons/im";
 import { iconSize } from "@/constants";
 
 // iconSize.md = 56;
-console.log("iconSize:", iconSize);
+// console.log("iconSize:", iconSize);
 
 // import {getManufacturingYears} from "@/utils/formatDateDuration.js"
 import {getManufacturingYears} from "@/utils"
@@ -96,6 +96,8 @@ export default function PlaneItem({
   aircraftType,
   actualFull = urlActual
 }) {
+  // console.log("urlAcrual:",urlActual);
+    // console.log("actualFull:",actualFull);
   return (
     <>
       <h3

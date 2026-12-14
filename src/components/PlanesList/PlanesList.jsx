@@ -21,7 +21,7 @@ const className = clsx(
   true && "third",
   false ? "fourth" : "fifth",
 );
-console.log("className:", className); // "first 10 third fifth"
+// console.log("className:", className); // "first 10 third fifth"
 //! Для визначення кольору фону картки в залежності від значення "year"
 // function getBgColorBuiltInStyles(year) {
 //   if (year < 1946) {
@@ -96,7 +96,7 @@ function PlanesList({ items }) {
           <PlaneItem
             urlMain={item.url.main}
             urlPromotional={item.url.promotional}
-            urlActual={item.url.actual}
+            urlActual={item.model.actualImages}
             nameBrief={item.name.brief}
             nameFull={item.name.full}
             nickname={item.name.nickname}
@@ -108,7 +108,7 @@ function PlanesList({ items }) {
             startData={item.manufacturing.start}
             endData={item.manufacturing.end}
             aircraftType={item.aircraftType}
-            actualFull={item.url.actualFull}
+            actualFull={item.model.actualFullImages}
           />
         </li>
       ))}

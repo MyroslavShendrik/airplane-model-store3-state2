@@ -42,7 +42,7 @@ export class ActualImageModal extends Component {
         const { images, nameBrief, imagesFull, nameFull, description } = this.props;
         const { open, index } = this.state;
         //! Масив об'єктів зображень для Lightbox
-        console.log("imagesFull:", imagesFull);
+        // console.log("imagesFull:", imagesFull);
         // const slides = images.map((src) => ({ src }));
         //? Для плагіна Captions і Share
         const slides = imagesFull.map((src) => ({
