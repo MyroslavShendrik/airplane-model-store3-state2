@@ -9,7 +9,8 @@ import {
   AppFiltration1,
   AppFiltration2,
   AppFiltration3,
-  AppFiltration4
+  AppFiltration4,
+  AppColorBox
  } from '@/components/App'
 
 
@@ -23,12 +24,13 @@ import './index.css'; //! підключення Normalize і Reset CSS
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter basename="/airplane-model-store3-state2">
-      <App />
+      {/* <App /> */}
       {/* <AppCounter /> */}
       {/* <AppFiltration1 /> */}
       {/* <AppFiltration2 /> */}
       {/* <AppFiltration3 /> */}
       {/* <AppFiltration4 /> */}
+      <AppColorBox />
      </BrowserRouter>
   </StrictMode>,
 );

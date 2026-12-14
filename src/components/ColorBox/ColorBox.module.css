@@ -1,0 +1,8 @@
+/*! Блок вибору кольорів */
+.colorBoxContainer {
+    width: max-content;
+    margin: 100px auto;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid black;
+}
