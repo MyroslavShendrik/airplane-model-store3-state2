@@ -1,4 +1,5 @@
 //! Проміжні варіанти
+import React, { Component } from 'react';
 import { ColorBox } from '@/components/ColorBox/ColorBox-1';
 // import { ColorBox } from '@/components/ColorBox/ColorBox-2-with-local-storage';
 // import { ColorBox } from '@/components/ColorBox/ColorBox-3-with-local-storage';
@@ -17,11 +18,29 @@ const colorBoxOptions = [
 ];
 
 //! Звичайний (функціональний) компонент 
-export function AppColorBox() {
+export class AppColorBox extends Component {
+//   state = {
+//     selectedColors: [],
+//     lastAddedColor: ""
+//   };
+
+//   isSelected = (label) => {
+// this.setState({
+//   lastAddedColor: label ,
+// })
+//   }
+ 
+  render() {
     return (
-      <ColorBox colorBoxes={colorBoxOptions}/>
+      <ColorBox 
+      colorBoxes={colorBoxOptions}
+      // lastAddedColor={this.state.lastAddedColor}
+      // onIsSelected={this.isSelected}
+       />
     )
-};
+  }
+}
+
 
 //! Перерендер компонентів відбувається у двох випадках:
 //! 1.Коли до них приходять нові props
