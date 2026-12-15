@@ -16,7 +16,7 @@ const colorBoxOptions = [
   { label: 'violet', color: '#ee82ee' },
 ];
 
-//! Звичайний компонент
+//! Звичайний (функціональний) компонент 
 export function AppColorBox() {
     return (
       <ColorBox colorBoxes={colorBoxOptions}/>
