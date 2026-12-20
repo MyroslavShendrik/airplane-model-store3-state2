@@ -3,6 +3,7 @@ import css from "./ColorBox.module.css";
 
 export class ColorBox extends Component {
     state = {
+        selectedIndex:[],
         selectedColors: [],  //! масив обраних кольорів
         // lastAddedLabel: "",
         // lastAddedColor: "",
