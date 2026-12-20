@@ -3,22 +3,24 @@ import css from "./ColorBox.module.css";
 
 export class ColorBox extends Component {
     state = {
-        selectedColors: ["#ff0000", "#ffff00", "#3131ff"],  //! масив обраних кольорів
+        selectedColors: [],  //! масив обраних кольорів
         lastAddedLabel: "",
         lastAddedColor: "",
     };
 
     isSelected = (label, color) => {
-        this.setState({
+        this.setState((prev) => ({
             lastAddedLabel: label,
             lastAddedColor: color,
-        });
+            selectedColors: prev.selectedColors.includes(color)
+            ? prev.selectedColors
+            : [...prev.selectedColors, color]
+        }));
     };
-
     render() {
         const { colorBoxes } = this.props;
         const { lastAddedLabel, lastAddedColor, selectedColors } = this.state;
-
+         console.log("масив обраних кольорів:", selectedColors);
         return (
             <div className={css.colorBoxContainer}>
                 <h2 className={css.colorBoxTitle}>Вибір кольорів</h2>
