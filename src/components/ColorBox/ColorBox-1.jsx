@@ -8,15 +8,24 @@ export class ColorBox extends Component {
         lastAddedColor: "",
     };
 
-    isSelected = (label, color) => {
-        this.setState((prev) => ({
-            lastAddedLabel: label,
-            lastAddedColor: color,
-            selectedColors: prev.selectedColors.includes(color)
-            ? prev.selectedColors
-            : [...prev.selectedColors, color]
-        }));
-    };
+    // isSelected = (label, color) => {
+    //     this.setState({
+    //         lastAddedLabel: label,
+    //         lastAddedColor: color,
+    //         selectedColors: this.state.selectedColors.includes(color)
+    //         ? this.state.selectedColors.filter((item) => item !== color)
+    //         : [...this.state.selectedColors, color]
+    //     });
+    // };
+         isSelected = (label, color) => {
+         this.setState((prev) => ({
+             lastAddedLabel: label,
+             lastAddedColor: color,
+             selectedColors: prev.selectedColors.includes(color)
+             ? prev.selectedColors.filter((item) => item !== color)
+             : [...prev.selectedColors, color]
+         }));
+     };
     render() {
         const { colorBoxes } = this.props;
         const { lastAddedLabel, lastAddedColor, selectedColors } = this.state;
@@ -38,7 +47,7 @@ export class ColorBox extends Component {
                             style={{ backgroundColor: color }}
                             onClick={() => this.isSelected(label, color)}
                         >
-                            🆓Off
+                            {selectedColors.includes(color) ? "✅On" : "🆓Off"}
                         </button>
                     ))}
                 </div>
