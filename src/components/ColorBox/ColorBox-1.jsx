@@ -4,8 +4,9 @@ import css from "./ColorBox.module.css";
 export class ColorBox extends Component {
     state = {
         selectedColors: [],  //! масив обраних кольорів
-        lastAddedLabel: "",
-        lastAddedColor: "",
+        // lastAddedLabel: "",
+        // lastAddedColor: "",
+        lastAddedItem:{},
     };
 
     // isSelected = (label, color) => {
@@ -17,10 +18,9 @@ export class ColorBox extends Component {
     //         : [...this.state.selectedColors, color]
     //     });
     // };
-         isSelected = (label, color) => {
+         isSelected = ({label, color}) => {
          this.setState((prev) => ({
-             lastAddedLabel: label,
-             lastAddedColor: color,
+             lastAddedItem: {label, color},
              selectedColors: prev.selectedColors.includes(color)
              ? prev.selectedColors.filter((item) => item !== color)
              : [...prev.selectedColors, color]
@@ -28,26 +28,27 @@ export class ColorBox extends Component {
      };
     render() {
         const { colorBoxes } = this.props;
-        const { lastAddedLabel, lastAddedColor, selectedColors } = this.state;
+        const { lastAddedItem, selectedColors } = this.state;
          console.log("масив обраних кольорів:", selectedColors);
+         console.log("останній доданий елемент:", lastAddedItem)
         return (
             <div className={css.colorBoxContainer}>
                 <h2 className={css.colorBoxTitle}>Вибір кольорів</h2>
                 <p
                     className={css.colorBoxDescription}
-                    style={{ backgroundColor: lastAddedColor }}
+                    style={{ backgroundColor: lastAddedItem.color }}
                 >
-                    Останній <u>доданий</u> колір:&nbsp;&nbsp;{lastAddedLabel}
+                    Останній <u>доданий</u> колір:&nbsp;&nbsp;{lastAddedItem.label}
                 </p>
                 <div className={css.colorBox}>
-                    {colorBoxes.map(({ label, color }) => (
+                    {colorBoxes.map(( item ) => (
                         <button
-                            key={color}
+                            key={item.color}
                             className={css.colorBoxButton}
-                            style={{ backgroundColor: color }}
-                            onClick={() => this.isSelected(label, color)}
+                            style={{ backgroundColor: item.color }}
+                            onClick={() => this.isSelected(item)}
                         >
-                            {selectedColors.includes(color) ? "✅On" : "🆓Off"}
+                            {selectedColors.includes(item.color) ? "✅On" : "🆓Off"}
                         </button>
                     ))}
                 </div>
@@ -67,7 +68,7 @@ export class ColorBox extends Component {
                                 className={css.selectedItem}
                                 style={{ backgroundColor: color}}
                                 >
-                                    {item.color}
+                                    {color}
                                 </div>
                             )
                         })}
