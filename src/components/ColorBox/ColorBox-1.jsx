@@ -28,12 +28,12 @@ export class ColorBox extends Component {
           Останній <u>доданий</u> колір:&nbsp;&nbsp;{lastAddedLabel}
         </p>
         <div className={css.colorBox}>
-          {colorBoxes.map((item) => (
+          {colorBoxes.map(({label, color}) => (
             <button
               key={item.label}
               className={css.colorBoxButton}
-              style={{ backgroundColor: item.color }}
-              onClick={() => this.isSelected(item.label, item.color)}
+              style={{ backgroundColor: color }}
+              onClick={() => this.isSelected(label, color)}
             >
               🆓Off
             </button>
