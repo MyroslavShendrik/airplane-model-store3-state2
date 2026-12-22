@@ -41,19 +41,21 @@ export class ColorBox extends Component {
     render() {
         const { colorBoxes } = this.props;
         const { lastAddedIndex, selectedIndex } = this.state;
-        // const selectedColors = 
-        // const lastAddedItem = colorBoxes[lastAddedIndex];
+
+        const selectedColors = selectedIndex.map((index) => colorBoxes[index])
+        const lastAddedItem = colorBoxes[lastAddedIndex]
+
         console.log("останній доданий елемент:", lastAddedIndex)
         console.log("масив індексів обраних елементів:", selectedIndex )
-        // console.log("масив обраних кольорів:", selectedColors);
+        console.log("масив обраних кольорів:", selectedColors);
         return (
             <div className={css.colorBoxContainer}>
                 <h2 className={css.colorBoxTitle}>Вибір кольорів</h2>
                 <p
                     className={css.colorBoxDescription}
-                    // style={{ backgroundColor: lastAddedItem.color }}
+                    style={{ backgroundColor: lastAddedItem?.color }}
                 >
-                    {/* Останній <u>доданий</u> колір:&nbsp;&nbsp;{lastAddedItem.label} */}
+                    Останній <u>доданий</u> колір:&nbsp;&nbsp;{lastAddedItem?.label}
                 </p>
                 <div className={css.colorBox}>
                     {colorBoxes.map((item, index) => (
@@ -63,31 +65,29 @@ export class ColorBox extends Component {
                             style={{ backgroundColor: item.color }}
                             onClick={() => this.isSelected(index)}
                         >
-                            {/* {selectedColors.includes(item.color) ? "✅On" : "🆓Off"} */}
+                            {selectedIndex.includes(index) ? "✅On" : "🆓Off"}
                         </button>
                     ))}
                 </div>
                 <div>
                     <h2 className={css.colorBoxTitle}>Обрані кольори:</h2>
                     <p className={css.colorBoxDescription}>
-                        {/* Кількість обраних кольорів: {selectedColors.length} */}
+                        Кількість обраних кольорів: {selectedColors.length}
                     </p>
-                    {/* <p>{selectedColors.join(", ")}</p> */}
-                    {/* <div className={css.selectedList}>
-                        {selectedColors.map((color) => {
-                            const item = colorBoxes.find((box) => box.color === color)
-
+                     {/* <p>{selectedColors.join(", ")}</p>  */}
+                     <div className={css.selectedList}>
+                        {selectedColors.map((item) => {
                             return (
                                 <div
-                                    key={color}
+                                    key={item.color}
                                     className={css.selectedItem}
-                                    style={{ backgroundColor: color }}
+                                    style={{ backgroundColor: item.color }}
                                 >
-                                    {color}
+                                    {item.label}
                                 </div>
                             )
                         })}
-                    </div> */}
+                    </div> 
                 </div>
             </div>
         );
