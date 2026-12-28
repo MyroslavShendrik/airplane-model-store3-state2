@@ -7,8 +7,8 @@ import aircrafts from "@/json/aircrafts.json";
 import { Filtration } from "@/components/Filtration/Filtration.jsx";
 
 console.log("airceafts:", aircrafts);
-
-
+//! Приклад початкового сортування на ім'я (за полем name.brief)
+aircrafts.sort((a, b) => a.name.brief.localeCompare(b.name.brief))
 //! Компонент-клас
 export class App extends Component {
   state = {
