@@ -20,7 +20,7 @@ import {
 
 //todo: var.2  Підключення Normalize (npm i -D postcss-normalize + postcss.config.js)
 import './index.css'; //! підключення Normalize і Reset CSS
-
+Microsoft.QuickAction.Bluetooth
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter basename="/airplane-model-store3-state2">
