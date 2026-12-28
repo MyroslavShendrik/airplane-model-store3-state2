@@ -1,7 +1,7 @@
 //! Проміжні варіанти
 import React, { Component } from 'react';
-import { ColorBox } from '@/components/ColorBox/ColorBox-1';
-// import { ColorBox } from '@/components/ColorBox/ColorBox-2-with-local-storage';
+// import { ColorBox } from '@/components/ColorBox/ColorBox-1';
+import { ColorBox } from '@/components/ColorBox/ColorBox-2-with-local-storage';
 // import { ColorBox } from '@/components/ColorBox/ColorBox-3-with-local-storage';
 //! Фінальний варіант
 // import { ColorBox } from '@/components/ColorBox/ColorBox.jsx';
