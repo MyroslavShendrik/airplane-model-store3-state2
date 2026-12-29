@@ -86,3 +86,9 @@ color: green;
     color: blue;
 }
 
+.planeButton:disabled,
+.planeButton:disabled:hover{
+    background-color: gray;
+    color: #eeeeee;
+    cursor: not-allowed;
+}

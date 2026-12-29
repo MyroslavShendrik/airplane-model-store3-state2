@@ -54,4 +54,11 @@
         1px 1px 2px rgba(0, 0, 0, 0.4), 2px 2px 4px rgba(0, 0, 0, 0.2), 4px 4px 8px rgba(0, 0, 0, 0.1);
     box-shadow:
         inset 0 0 16px 8px rgba(0, 0, 0, 0.3), 0 8px 16px rgba(0, 0, 0, 0.9);
+
+}
+.planeButton:disabled,
+.planeButton:disabled:hover{
+    background-color: gray;
+    color: #eeeeee;
+    cursor: not-allowed;
 }

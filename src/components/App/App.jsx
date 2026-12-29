@@ -97,6 +97,7 @@ export class App extends Component {
           title={title}
           bgColor={bgColor}
         >
+          <h3>Загальна кількість типів ЛА: {aircrafts.length}</h3>
           <PlanesList items={aircraftsArr} />
         </Section>
       </>

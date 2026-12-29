@@ -241,6 +241,8 @@ export default function PlaneItem({
         // }}
         className={css.planeButton}
         type="button"
+        disabled={!urlActual?.length}
+        onClick={() => console.log("клік на кнопку ")}
       >
         Додати до кошику
       </button>

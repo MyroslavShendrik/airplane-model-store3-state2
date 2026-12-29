@@ -13,6 +13,8 @@ import "yet-another-react-lightbox/plugins/captions.css";
 import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
 import "yet-another-react-lightbox/plugins/thumbnails.css";
 
+import notAvaible from "./notAvaible.jpg"
+console.log(":notAvaible",notAvaible)
 import css from "./ActualImageModal.module.css"
 
 export class ActualImageModal extends Component {
@@ -41,6 +43,13 @@ export class ActualImageModal extends Component {
     render() {
         const { images, nameBrief, imagesFull, nameFull, description } = this.props;
         const { open, index } = this.state;
+        if(!images?.length){
+            return (
+                <div className={css.actualImageBox}>
+                    <img src={notAvaible} alt =" Немає у наявності. Скоро буде " width="100%" />
+                    </div>
+            )
+        }
         //! Масив об'єктів зображень для Lightbox
         // console.log("imagesFull:", imagesFull);
         // const slides = images.map((src) => ({ src }));
