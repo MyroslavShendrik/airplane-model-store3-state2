@@ -82,7 +82,7 @@ const imageTitles = {
 export default function PlaneItem({
   urlMain = defaultImage, //! Дефолтне зображення
   urlPromotional,
-  urlActual,
+  urlActual = [],
   nameBrief,
   nameFull,
   nickname = "не відомо",
